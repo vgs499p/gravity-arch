@@ -1,31 +1,31 @@
 {
  "linux-gravity": {
-  "serial": 1,
-  "pkgver": "7.3.0.r538",
+  "serial": 2,
+  "pkgver": "7.3.0.r539",
   "rpms": {
    "kernel-16k-core": {
     "ver": "7.3.0",
-    "rel": "538.gravity.fc44",
-    "url": "Packages/k/kernel-16k-core-7.3.0-538.gravity.fc44.aarch64.rpm",
-    "sha256": "9fbcfc450c7d27e3f8fea3e837f8773feaf08acc9a4f9120eb6bce96b50ec99e"
+    "rel": "539.gravity.fc44",
+    "url": "Packages/k/kernel-16k-core-7.3.0-539.gravity.fc44.aarch64.rpm",
+    "sha256": "2fd41d425fedd69f195c768aa0dbfa8d8d8bd4b540520ded640dd5d7afc9361e"
    },
    "kernel-16k-modules-core": {
     "ver": "7.3.0",
-    "rel": "538.gravity.fc44",
-    "url": "Packages/k/kernel-16k-modules-core-7.3.0-538.gravity.fc44.aarch64.rpm",
-    "sha256": "2dfcdc2889533ab6b8dcd4287376250bb928ca1de291e12136fb6ea25852bd38"
+    "rel": "539.gravity.fc44",
+    "url": "Packages/k/kernel-16k-modules-core-7.3.0-539.gravity.fc44.aarch64.rpm",
+    "sha256": "c94e06bc34c0b56453d65dda71f3b1ae6d2201fa4bc20b4c5526d55df37d4605"
    },
    "kernel-16k-modules": {
     "ver": "7.3.0",
-    "rel": "538.gravity.fc44",
-    "url": "Packages/k/kernel-16k-modules-7.3.0-538.gravity.fc44.aarch64.rpm",
-    "sha256": "06d6d8a480c7230f6c85e154daf579ec1251637055170bedf6c4cb8200064074"
+    "rel": "539.gravity.fc44",
+    "url": "Packages/k/kernel-16k-modules-7.3.0-539.gravity.fc44.aarch64.rpm",
+    "sha256": "c5130b7151ed7889436f1e5f9505515100d847ef4b7ea2b12ebd0bb540b4a710"
    },
    "kernel-16k-modules-extra": {
     "ver": "7.3.0",
-    "rel": "538.gravity.fc44",
-    "url": "Packages/k/kernel-16k-modules-extra-7.3.0-538.gravity.fc44.aarch64.rpm",
-    "sha256": "332ff26b533b529002c5f89a1743bfef9e1326953dafc7505dbfefd05250db3a"
+    "rel": "539.gravity.fc44",
+    "url": "Packages/k/kernel-16k-modules-extra-7.3.0-539.gravity.fc44.aarch64.rpm",
+    "sha256": "4b0ea32c8efedbf3360537ac696336808ad6294122d3a75e67f67e79e446bef5"
    }
   }
  },

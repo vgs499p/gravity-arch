@@ -1,0 +1,15 @@
+gnome-shell
+gnome-session
+gnome-control-center
+gnome-console
+gnome-text-editor
+gnome-disk-utility
+gnome-system-monitor
+gnome-backgrounds
+gnome-software
+gnome-keyring
+gnome-calculator
+loupe
+nautilus
+gdm
+xdg-desktop-portal-gnome

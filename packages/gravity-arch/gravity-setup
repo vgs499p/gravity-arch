@@ -1,0 +1,71 @@
+#!/bin/bash
+# First boot: keyboard, user account, hostname, time zone.
+trap '' INT QUIT TSTP
+DONE=/var/lib/gravity-arch/setup-done
+[[ -e $DONE ]] && exit 0
+echo 1 > /proc/sys/kernel/printk 2>/dev/null
+ask() { local a; read -erp "$1${2:+ [$2]}: " a || sleep 1; REPLY=${a:-$2}; }
+
+clear
+cat <<'T'
+
+  Welcome to Arch Linux
+
+  A few questions, then the desktop starts. Press Return to accept [defaults].
+
+T
+while :; do
+	ask "Keyboard (us, uk, pt, br, es, fr, de, it, or any console keymap)" us
+	case $REPLY in
+		us) km=us xkb=us ;;
+		uk|gb) km=uk xkb=gb ;;
+		pt) km=pt-latin1 xkb=pt ;;
+		br) km=br-abnt2 xkb=br ;;
+		es|fr|it) km=$REPLY xkb=$REPLY ;;
+		de) km=de-latin1 xkb=de ;;
+		*) km=$REPLY xkb=${REPLY%%-*} ;;
+	esac
+	loadkeys -q "$km" && break
+	echo "Unknown keymap: $km"
+done
+sed -i '/^KEYMAP=/d' /etc/vconsole.conf
+echo "KEYMAP=$km" >> /etc/vconsole.conf
+printf '[Layout]\nLayoutList=%s\nUse=true\n' "$xkb" > /etc/xdg/kxkbrc
+mkdir -p /etc/X11/xorg.conf.d
+cat > /etc/X11/xorg.conf.d/00-keyboard.conf <<X
+Section "InputClass"
+	Identifier "system-keyboard"
+	MatchIsKeyboard "on"
+	Option "XkbLayout" "$xkb"
+EndSection
+X
+
+mkdir -p /etc/dconf/db/local.d /etc/dconf/profile
+printf 'user-db:user\nsystem-db:local\n' > /etc/dconf/profile/user
+printf "[org/gnome/desktop/input-sources]\nsources=[('xkb', '%s')]\n" "$xkb" > /etc/dconf/db/local.d/00-keyboard
+command -v dconf >/dev/null && dconf update
+
+while :; do
+	ask "Username (lowercase letters and digits)" ""
+	user=$REPLY
+	if [[ ! $user =~ ^[a-z_][a-z0-9_-]{0,30}$ ]]; then echo "That is not a valid username."; continue; fi
+	if id "$user" &>/dev/null; then
+		[[ $(id -u "$user") -ge 1000 && $(id -u "$user") -lt 60000 ]] && break
+		echo "That name is reserved."; continue
+	fi
+	useradd -m -s /bin/bash -G wheel,audio,video,input "$user" && break
+done
+until passwd "$user"; do echo "Try again."; done
+
+ask "Computer name" arch-air
+if [[ $REPLY =~ ^[A-Za-z0-9-]{1,63}$ ]]; then echo "$REPLY" > /etc/hostname; hostname "$REPLY"; fi
+
+while :; do
+	ask "Time zone (for example Europe/Lisbon, America/Sao_Paulo)" UTC
+	[[ $REPLY != *..* && -f /usr/share/zoneinfo/$REPLY ]] && break
+	echo "Unknown time zone."
+done
+ln -sfn "../usr/share/zoneinfo/$REPLY" /etc/localtime
+
+mkdir -p "${DONE%/*}"; : > "$DONE"; sync
+clear

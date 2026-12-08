@@ -1,0 +1,4 @@
+out/
+rpm/
+*.pkg.tar*
+.DS_Store

@@ -1,0 +1,170 @@
+{
+ "linux-gravity": {
+  "serial": 1,
+  "pkgver": "7.3.0.r538",
+  "rpms": {
+   "kernel-16k-core": {
+    "ver": "7.3.0",
+    "rel": "538.gravity.fc44",
+    "url": "Packages/k/kernel-16k-core-7.3.0-538.gravity.fc44.aarch64.rpm",
+    "sha256": "9fbcfc450c7d27e3f8fea3e837f8773feaf08acc9a4f9120eb6bce96b50ec99e"
+   },
+   "kernel-16k-modules-core": {
+    "ver": "7.3.0",
+    "rel": "538.gravity.fc44",
+    "url": "Packages/k/kernel-16k-modules-core-7.3.0-538.gravity.fc44.aarch64.rpm",
+    "sha256": "2dfcdc2889533ab6b8dcd4287376250bb928ca1de291e12136fb6ea25852bd38"
+   },
+   "kernel-16k-modules": {
+    "ver": "7.3.0",
+    "rel": "538.gravity.fc44",
+    "url": "Packages/k/kernel-16k-modules-7.3.0-538.gravity.fc44.aarch64.rpm",
+    "sha256": "06d6d8a480c7230f6c85e154daf579ec1251637055170bedf6c4cb8200064074"
+   },
+   "kernel-16k-modules-extra": {
+    "ver": "7.3.0",
+    "rel": "538.gravity.fc44",
+    "url": "Packages/k/kernel-16k-modules-extra-7.3.0-538.gravity.fc44.aarch64.rpm",
+    "sha256": "332ff26b533b529002c5f89a1743bfef9e1326953dafc7505dbfefd05250db3a"
+   }
+  }
+ },
+ "gravity-boot": {
+  "serial": 1,
+  "pkgver": "1.6.1.r117.s1",
+  "rpms": {
+   "gravity-bootloader": {
+    "ver": "1.6.1",
+    "rel": "117.gravity.fc44",
+    "url": "Packages/g/gravity-bootloader-1.6.1-117.gravity.fc44.noarch.rpm",
+    "sha256": "04e740bee4fffdc40bbf69d4075000eb6fc63f1648306910c3b5331215e1b0d0"
+   },
+   "uboot-images-armv8": {
+    "ver": "2026.07",
+    "rel": "209.gravity.fc44",
+    "url": "Packages/u/uboot-images-armv8-2026.07-209.gravity.fc44.noarch.rpm",
+    "sha256": "4a573367bf8fe98273e94437ec352b8e4c6b4b43aae27752f5e898ae87e45909"
+   }
+  }
+ },
+ "gravity-platform": {
+  "serial": 1,
+  "pkgver": "20260915.r111.s1",
+  "rpms": {
+   "gravity-scripts": {
+    "ver": "20260915",
+    "rel": "111.gravity.fc44",
+    "url": "Packages/g/gravity-scripts-20260915-111.gravity.fc44.noarch.rpm",
+    "sha256": "cdb3835b441d89f868e1f8f698caf72c99c1ba0c3dcae5013329038da5d62231"
+   },
+   "update-m1n1": {
+    "ver": "20260915",
+    "rel": "111.gravity.fc44",
+    "url": "Packages/u/update-m1n1-20260915-111.gravity.fc44.noarch.rpm",
+    "sha256": "54d7a24dacb99997bb5b15255e0bf2001de15272634eb65579cda0f571776f43"
+   },
+   "dracut-gravity": {
+    "ver": "20260915",
+    "rel": "111.gravity.fc44",
+    "url": "Packages/d/dracut-gravity-20260915-111.gravity.fc44.noarch.rpm",
+    "sha256": "f190821f997b39b741e63799ade3972c98e4953c0486464f34006ec036c0daa8"
+   },
+   "gravity-fwupdate": {
+    "ver": "20260915",
+    "rel": "111.gravity.fc44",
+    "url": "Packages/g/gravity-fwupdate-20260915-111.gravity.fc44.noarch.rpm",
+    "sha256": "423960f991b5e79099afdf583bcbb2122ffa828f9a461c86c09d080458112016"
+   },
+   "python3-gravity_firmware": {
+    "ver": "20260915",
+    "rel": "111.gravity.fc44",
+    "url": "Packages/p/python3-gravity_firmware-20260915-111.gravity.fc44.noarch.rpm",
+    "sha256": "2ee24a07be21496a805c69266867ec1e608c17f13a65cddfc0f7253c02b77280"
+   },
+   "gravity-battery": {
+    "ver": "20260915",
+    "rel": "111.gravity.fc44",
+    "url": "Packages/g/gravity-battery-20260915-111.gravity.fc44.noarch.rpm",
+    "sha256": "7e2dc18af2a85614e9ceb8745327c71aacb19b2bb6dc400a034162908aba154d"
+   },
+   "gravity-remix-scripts": {
+    "ver": "20260915",
+    "rel": "112.gravity.fc44",
+    "url": "Packages/g/gravity-remix-scripts-20260915-112.gravity.fc44.noarch.rpm",
+    "sha256": "b96b43312103d4e84e32e3c15e3a56f41fecd5d54417d4eb382eaff7f478b2af"
+   },
+   "gravity-audio": {
+    "ver": "1",
+    "rel": "11.gravity.fc44",
+    "url": "Packages/g/gravity-audio-1-11.gravity.fc44.noarch.rpm",
+    "sha256": "804cb7afa6c222229e06ea347aa9348655b0418ebbbe47890ab22b055ce9013b"
+   },
+   "beatdropd": {
+    "ver": "0.1.0",
+    "rel": "9.gravity.fc44",
+    "url": "Packages/b/beatdropd-0.1.0-9.gravity.fc44.aarch64.rpm",
+    "sha256": "17355ebc66a9653053fa3ef50d535cc47c7ff43d37141ec80798ff650ddb00ea"
+   },
+   "avd-fw": {
+    "ver": "0.2",
+    "rel": "2.20261128git09e8856.gravity.fc44",
+    "url": "Packages/a/avd-fw-0.2-2.20261128git09e8856.gravity.fc44.noarch.rpm",
+    "sha256": "6605aa5908e09a768ddfcaff196d1d876a77e2180ad77fd5536d67833a6bf57a"
+   },
+   "asahi-va-driver": {
+    "ver": "2.0",
+    "rel": "2.20261203git60e1558.gravity.fc44",
+    "url": "Packages/a/asahi-va-driver-2.0-2.20261203git60e1558.gravity.fc44.aarch64.rpm",
+    "sha256": "37d2972804131b109d4c801b00c5ccca6ca1a5457daa09af88d85a33b6f50972"
+   },
+   "gravity-platform-metapackage-mesa": {
+    "ver": "0",
+    "rel": "120.gravity.fc44",
+    "url": "Packages/g/gravity-platform-metapackage-mesa-0-120.gravity.fc44.aarch64.rpm",
+    "sha256": "bc9de3cb0ec588466a61ea5fff327f0c0be6fd33e03f91b76580ee00d533c6a1"
+   }
+  }
+ },
+ "mesa-gravity": {
+  "serial": 1,
+  "pkgver": "26.3.0.r114.s1",
+  "rpms": {
+   "mesa-dri-drivers": {
+    "ver": "26.3.0~devel",
+    "rel": "114.gravity.fc44",
+    "url": "Packages/m/mesa-dri-drivers-26.3.0~devel-114.gravity.fc44.aarch64.rpm",
+    "sha256": "3480ecaf815e56afdcf2984c3975ee4d447e1b10c5053d1eaca2f930e7cfd976"
+   },
+   "mesa-filesystem": {
+    "ver": "26.3.0~devel",
+    "rel": "114.gravity.fc44",
+    "url": "Packages/m/mesa-filesystem-26.3.0~devel-114.gravity.fc44.aarch64.rpm",
+    "sha256": "006ad481e626890ee6df85a515b75a6df83d7bfd9d785c1dfca36632277bbd7b"
+   },
+   "mesa-libEGL": {
+    "ver": "26.3.0~devel",
+    "rel": "114.gravity.fc44",
+    "url": "Packages/m/mesa-libEGL-26.3.0~devel-114.gravity.fc44.aarch64.rpm",
+    "sha256": "b549d6cf6cb23368bdb16cae64d450533d6f2f46cf2422eeef1883c53f3c8cdf"
+   },
+   "mesa-libGL": {
+    "ver": "26.3.0~devel",
+    "rel": "114.gravity.fc44",
+    "url": "Packages/m/mesa-libGL-26.3.0~devel-114.gravity.fc44.aarch64.rpm",
+    "sha256": "e7e145ecfcd987ff8b6e7b62ac3c54399b460bc2403dd0225fc3d316c7ca55e7"
+   },
+   "mesa-libgbm": {
+    "ver": "26.3.0~devel",
+    "rel": "114.gravity.fc44",
+    "url": "Packages/m/mesa-libgbm-26.3.0~devel-114.gravity.fc44.aarch64.rpm",
+    "sha256": "71d65db1faafd94d95532144b2368d44888fe850e6dac2e199646bbd392359ff"
+   },
+   "mesa-vulkan-drivers": {
+    "ver": "26.3.0~devel",
+    "rel": "114.gravity.fc44",
+    "url": "Packages/m/mesa-vulkan-drivers-26.3.0~devel-114.gravity.fc44.aarch64.rpm",
+    "sha256": "0063d221ae49f56ab41daef8eef495d737020fad19c871d5532b62475882378b"
+   }
+  }
+ }
+}

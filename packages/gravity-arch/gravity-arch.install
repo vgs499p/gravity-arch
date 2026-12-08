@@ -1,0 +1,1 @@
+post_upgrade() { /usr/bin/gravity-kernel logs; }

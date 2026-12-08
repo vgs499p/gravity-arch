@@ -1,0 +1,16 @@
+xfce4
+xfce4-terminal
+xfce4-pulseaudio-plugin
+xfce4-power-manager
+xfce4-screenshooter
+xfce4-notifyd
+network-manager-applet
+blueman
+pavucontrol
+mousepad
+xorg-server
+xf86-input-libinput
+xarchiver
+lightdm
+lightdm-gtk-greeter
+gvfs

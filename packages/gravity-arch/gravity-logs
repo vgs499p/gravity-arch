@@ -1,0 +1,21 @@
+#!/bin/bash
+# Keep this boot's log on the ARCHLOGS partition, where macOS can read it (read-logs.sh).
+[[ ${1:-} == --follow ]] || { echo "Logs are copied automatically. From macOS, run read-logs.sh."; exit 0; }
+M=/run/archlogs
+for _ in {1..300}; do [[ -e /dev/disk/by-label/ARCHLOGS ]] && break; sleep 0.2; done
+mkdir -p -m 0700 $M
+mount -t vfat -o flush,nodev,noexec,umask=0077 /dev/disk/by-label/ARCHLOGS $M || exit 0
+n=$(cat /run/archlogs-n 2>/dev/null || cat $M/count.txt 2>/dev/null || echo 0)
+f=$M/boot-$n-3-system.txt
+echo "Arch's own system started (boot $n)" > $M/stage.txt
+finish() { trap - TERM; echo "Shut down normally (boot $n)" > $M/stage.txt; kill "${j:-}" 2>/dev/null; sync -f $M; umount $M; exit 0; }
+trap finish TERM INT
+# At most 16 MB of log per boot.
+journalctl -b -f -n all --no-hostname -o short-monotonic > >(head -c 16M > "$f") & j=$!
+t=0 up=
+while :; do
+	if [[ -z $up ]] && systemctl -q is-active graphical.target; then up=1; echo "Reached the desktop (boot $n)" > $M/stage.txt; fi
+	sync -f $M
+	((t < 150)) && s=2 || s=30; t=$((t+1))
+	sleep $s & wait $!
+done

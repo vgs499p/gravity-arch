@@ -1,0 +1,42 @@
+# Firmware loading, speakers, microphone, power and video decoding, as Gravity ships them.
+_p=gravity-platform
+pkgname=gravity-platform
+pkgrel=1
+pkgdesc="Gravity hardware support for Apple M4 Macs"
+url=https://github.com/GravityLinux/packages
+license=(MIT GPL-2.0-or-later)
+depends=(gravity-arch dracut cpio python pipewire wireplumber alsa-ucm-conf libva lilv)
+makedepends=(python gcc)
+provides=(alsa-ucm-conf-asahi lv2-triforce)
+install=gravity-platform.install
+backup=(etc/sysconfig/update-m1n1)
+source=(lzfse.tar.gz::https://github.com/lzfse/lzfse/archive/refs/tags/lzfse-1.0.tar.gz
+	ucm.tar.gz::https://github.com/AsahiLinux/alsa-ucm-conf-asahi/archive/refs/tags/v10.tar.gz
+	https://dl.fedoraproject.org/pub/fedora/linux/releases/44/Everything/aarch64/os/Packages/l/lv2-triforce-0.3.2-3.fc44.aarch64.rpm)
+noextract=(lv2-triforce-0.3.2-3.fc44.aarch64.rpm)
+sha256sums=(cf85f373f09e9177c0b21dbfbb427efaedc02d035d2aade65eb58a3cbf9ad267
+	4cbf77e7113dbe3981c1aa271bc12f30c8af1ac3326db8e261ee8aa25cf37295 cb344730c8d67bec3a894b8058c113e714a17774f75fe0362e2f4406c5400e46)
+arch=(aarch64)
+options=(!strip !debug !emptydirs)
+pkgver=$(cat "${RPMS:-/rpm}/$_p/pkgver")
+_x() { local f; for f in "${RPMS:-/rpm}/$_p"/*.rpm; do bsdtar -xf "$f" -C "$srcdir"; done; find "$srcdir" -name .build-id -prune -exec rm -rf {} +; }
+build() { cd lzfse-lzfse-1.0/src; gcc -O2 -fPIC -shared -Wl,-soname,liblzfse.so -o ../../liblzfse.so $(ls lzfse*.c lzvn*.c | grep -v lzfse_main); }
+package() {
+	_x
+	bsdtar -xf lv2-triforce-*.rpm
+	# Fedora only: dnf extras, swap setup, its kernel-install hook.
+	rm -rf usr/lib/systemd/system/gravity-extras-firstboot.service usr/libexec/gravity-remix-scripts/{install-extras,setup-swap}.sh \
+		usr/share/{gravity-remix-scripts,doc,licenses,man} usr/lib/kernel var
+	mkdir -p "$pkgdir/usr/lib/dri" "$pkgdir/usr/lib/lv2" "$pkgdir/usr/share/alsa"
+	mv usr/lib64/dri/asahi_drv_video.so "$pkgdir/usr/lib/dri/"
+	mv usr/lib64/lv2/triforce.lv2 "$pkgdir/usr/lib/lv2/"; chmod 755 "$pkgdir"/usr/lib/lv2/triforce.lv2/*.so
+	rm -rf usr/lib64
+	site=$(python -c 'import sysconfig; print(sysconfig.get_path("purelib"))')
+	mkdir -p "$pkgdir$site"; mv usr/lib/python3*/site-packages/* "$pkgdir$site/"; rm -rf usr/lib/python3*
+	if [ -d usr/sbin ]; then mkdir -p usr/bin; mv usr/sbin/* usr/bin/; rmdir usr/sbin; fi
+	install -Dm755 "$srcdir/liblzfse.so" "$pkgdir/usr/lib/liblzfse.so"
+	cp -a usr etc "$pkgdir/"
+	mkdir -p "$pkgdir/usr/lib/firmware/vendor"; touch "$pkgdir/usr/lib/firmware/vendor/.keep"
+	cp -rn alsa-ucm-conf-asahi-10/ucm2 "$pkgdir/usr/share/alsa/"
+	find "$pkgdir/usr/lib/systemd" "$pkgdir/usr/lib/udev" "$pkgdir/usr/share" -type d -exec chmod 755 {} +
+}

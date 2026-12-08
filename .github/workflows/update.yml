@@ -1,0 +1,33 @@
+name: Update packages
+# Every day: if Gravity has published a newer kernel, boot loader or driver, repackage it for pacman.
+on:
+  schedule: [{cron: "17 5 * * *"}]
+  push: {branches: [main], paths: ["packages/**", "tools/rpms.py"]}
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: update
+jobs:
+  packages:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v5
+      - id: check
+        run: |
+          [ "${{ github.event_name }}" = push ] || python3 -I tools/rpms.py update
+          if ! git diff --quiet || [ "${{ github.event_name }}" != schedule ]; then echo go=1 >> "$GITHUB_OUTPUT"; fi
+      - if: steps.check.outputs.go
+        run: |
+          mkdir -p out && docker run --rm --privileged -v "$PWD:/work" -v "$PWD/out:/out" debian:stable-slim bash /work/image/build.sh packages
+          sudo chown -R "$USER" out
+      - if: steps.check.outputs.go
+        run: |
+          gh release view repo >/dev/null 2>&1 || gh release create repo --title "pacman repository" --notes "Gravity's kernel, boot loader and drivers, packaged for Arch Linux ARM. Updated automatically." --prerelease
+          # Packages first, the index last, so nobody sees an index for files that aren't there.
+          gh release upload repo out/repo/*.pkg.tar.zst --clobber
+          gh release upload repo out/repo/gravity.{db,files}* --clobber
+          if ! git diff --quiet packages/lock.json; then
+            git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -qm "Newer packages from Gravity" packages/lock.json; git push -q
+          fi

@@ -1,0 +1,21 @@
+# Gravity's kernel, repackaged as built.
+_p=linux-gravity
+pkgname=linux-gravity
+pkgrel=1
+pkgdesc="Gravity Linux kernel for Apple M4 Macs"
+url=https://github.com/GravityLinux/linux
+license=(GPL-2.0-only)
+depends=(gravity-arch dracut kmod)
+install=linux-gravity.install
+arch=(aarch64)
+options=(!strip !debug !emptydirs)
+pkgver=$(cat "${RPMS:-/rpm}/$_p/pkgver")
+_x() { local f; for f in "${RPMS:-/rpm}/$_p"/*.rpm; do bsdtar -xf "$f" -C "$srcdir"; done; find "$srcdir" -name .build-id -prune -exec rm -rf {} +; }
+package() {
+	_x
+	install -d "$pkgdir/usr/lib/modules"
+	mv "$srcdir"/lib/modules/* "$pkgdir/usr/lib/modules/"
+	rm -f "$pkgdir"/usr/lib/modules/*/{build,source,modules.{alias,dep,symbols,builtin.alias}{,.bin},modules.{builtin.bin,devname,softdep,weakdep}}
+	test -s "$pkgdir"/usr/lib/modules/*/dtb/apple/t8132-j713.dtb
+	basename "$pkgdir"/usr/lib/modules/* > "$pkgdir/usr/lib/modules/gravity-current"
+}

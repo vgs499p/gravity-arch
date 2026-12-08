@@ -1,0 +1,6 @@
+plasma-meta
+plasma-login-manager
+konsole
+dolphin
+kate
+ark

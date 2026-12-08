@@ -1,0 +1,5 @@
+#!/bin/sh
+grep -q zram /proc/swaps && exit 0
+modprobe zram || exit 0
+d=$(zramctl --find --algorithm zstd --size "$(awk '/MemTotal/{print int($2/2)}' /proc/meminfo)K") || exit 0
+mkswap "$d" >/dev/null && swapon -p 100 "$d"

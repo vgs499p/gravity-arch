@@ -1,0 +1,31 @@
+# Gravity's graphics drivers as built for Fedora 44. They need LLVM 22, which Arch Linux ARM keeps as llvm22-libs.
+_p=mesa-gravity
+pkgname=mesa-gravity
+pkgrel=1
+epoch=1
+pkgdesc="Mesa with Gravity's Apple M4 GPU drivers"
+url=https://github.com/GravityLinux/mesa
+license=(MIT)
+depends=(gravity-arch llvm22-libs spirv-tools libdisplay-info libdrm libelf expat lm_sensors zstd zlib libglvnd wayland
+	libx11 libxcb libxext libxshmfence libxxf86vm gcc-libs systemd-libs vulkan-icd-loader)
+provides=("mesa=1:99" libva-mesa-driver opengl-driver vulkan-driver vulkan-swrast vulkan-virtio vulkan-asahi vulkan-mesa-device-select vulkan-mesa-implicit-layers libgbm.so)
+conflicts=(mesa vulkan-swrast vulkan-virtio vulkan-asahi vulkan-mesa-device-select vulkan-mesa-implicit-layers)
+# Fedora's libsensors has an older name than Arch's.
+source=(https://dl.fedoraproject.org/pub/fedora/linux/releases/44/Everything/aarch64/os/Packages/l/lm_sensors-libs-3.6.0-24.fc44.aarch64.rpm)
+noextract=(lm_sensors-libs-3.6.0-24.fc44.aarch64.rpm)
+sha256sums=(6c0c0278450a4d2cd5a0817648269fb24f2b74a18c33d84baa6c4a03e74a99d7)
+arch=(aarch64)
+options=(!strip !debug !emptydirs)
+pkgver=$(cat "${RPMS:-/rpm}/$_p/pkgver")
+_x() { local f; for f in "${RPMS:-/rpm}/$_p"/*.rpm; do bsdtar -xf "$f" -C "$srcdir"; done; find "$srcdir" -name .build-id -prune -exec rm -rf {} +; }
+package() {
+	_x
+	( cd usr/lib64; rm -f libvulkan_{broadcom,dzn,freedreno,nouveau,panfrost,powervr_mesa,radeon}.so dri/*_drv_video.so
+	  cd ../share/vulkan/icd.d; rm -f {broadcom,dzn,freedreno,nouveau,panfrost,powervr_mesa,radeon}_icd.* )
+	mkdir -p "$pkgdir/usr/share"
+	mv usr/lib64 "$pkgdir/usr/lib"
+	mv usr/share/{drirc.d,vulkan,glvnd} "$pkgdir/usr/share/"
+	mkdir s; bsdtar -xf lm_sensors-libs-3.6.0-24.fc44.aarch64.rpm -C s; cp -P s/usr/lib64/libsensors.so.4* "$pkgdir/usr/lib/"
+	[ -e "$pkgdir/usr/lib/libgbm.so" ] || ln -s libgbm.so.1 "$pkgdir/usr/lib/libgbm.so"
+	test -s "$pkgdir/usr/lib/libvulkan_gravity.so"
+}

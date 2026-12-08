@@ -1,0 +1,3 @@
+enable gravity-setup.service
+enable gravity-logs.service
+enable gravity-zram.service

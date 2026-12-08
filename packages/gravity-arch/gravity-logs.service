@@ -1,0 +1,13 @@
+[Unit]
+Description=Copy this boot's log to the ARCHLOGS partition
+DefaultDependencies=no
+After=systemd-journald.service systemd-udevd.service
+Conflicts=shutdown.target
+Before=shutdown.target
+[Service]
+ExecStart=/usr/bin/gravity-logs --follow
+KillMode=mixed
+TimeoutStopSec=10
+Nice=10
+[Install]
+WantedBy=sysinit.target

@@ -1,0 +1,5 @@
+post_install() {
+	systemd-sysusers beatdropd.conf || :
+	install -d -m0750 -o beatdropd -g beatdropd /var/lib/beatdropd || :
+}
+post_upgrade() { post_install; }

@@ -1,0 +1,24 @@
+# m1n1 and U-Boot exactly as Gravity ships them; only the picture m1n1 shows is Arch's.
+_p=gravity-boot
+pkgname=gravity-boot
+pkgrel=1
+pkgdesc="Gravity's boot loader for Apple M4 Macs, with the Arch logo"
+url=https://github.com/GravityLinux/bootloader
+license=(MIT GPL-2.0-or-later)
+depends=(gravity-platform)
+makedepends=(python)
+backup=(etc/m1n1.conf)
+source=(logo.rgba logo.py)
+sha256sums=(SKIP SKIP)
+install=gravity-boot.install
+arch=(aarch64)
+options=(!strip !debug !emptydirs)
+pkgver=$(cat "${RPMS:-/rpm}/$_p/pkgver")
+_x() { local f; for f in "${RPMS:-/rpm}/$_p"/*.rpm; do bsdtar -xf "$f" -C "$srcdir"; done; find "$srcdir" -name .build-id -prune -exec rm -rf {} +; }
+package() {
+	_x
+	python logo.py logo.rgba usr/lib64/m1n1/m1n1.bin
+	install -Dm644 usr/lib64/m1n1/m1n1.bin "$pkgdir/usr/lib/m1n1/m1n1.bin"
+	install -Dm644 usr/share/uboot/apple_m1/u-boot-nodtb.bin "$pkgdir/usr/share/uboot/apple_m1/u-boot-nodtb.bin"
+	install -Dm644 etc/m1n1.conf "$pkgdir/etc/m1n1.conf"
+}

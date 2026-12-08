@@ -1,0 +1,11 @@
+[Unit]
+Description=Save the start of the boot log to the ARCHLOGS partition
+DefaultDependencies=no
+After=systemd-journald.socket
+Conflicts=initrd-switch-root.target shutdown.target
+Before=initrd-switch-root.target initrd-switch-root.service
+[Service]
+Type=simple
+ExecStart=/bin/sh /usr/lib/gravity-arch/logs-initrd.sh
+ExecStopPost=-/bin/sh /usr/lib/gravity-arch/logs-initrd.sh stop
+TimeoutStopSec=5

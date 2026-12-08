@@ -1,0 +1,8 @@
+[Unit]
+Description=Compressed swap in memory
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/lib/gravity-arch/gravity-zram
+[Install]
+WantedBy=multi-user.target

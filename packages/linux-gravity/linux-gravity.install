@@ -1,0 +1,4 @@
+# The running kernel and its modules stay behind as the boot menu's fallback.
+pre_upgrade() { /usr/bin/gravity-kernel keep; }
+post_install() { /usr/bin/gravity-kernel add "$(cat /usr/lib/modules/gravity-current)"; }
+post_upgrade() { post_install; }

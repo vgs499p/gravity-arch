@@ -1,0 +1,85 @@
+#!/bin/bash
+# Put kernels in Gravity's boot menu. The previous kernel always stays as a fallback.
+set -euo pipefail
+die() { echo "gravity-kernel: $*" >&2; exit 1; }
+BOOT=/boot; MODS=/usr/lib/modules; LOGS=arch-logs.img
+on_mac() { [[ -e /proc/device-tree/chosen/gravity,efi-system-partition ]]; }
+ready() { mountpoint -q $BOOT && [[ -s /etc/kernel/cmdline && -d $BOOT/loader/entries ]]; }
+valid() { [[ $1 =~ ^[0-9][A-Za-z0-9._+-]+$ ]] || die "bad version: $1"; }
+entry() { echo "$(cat /etc/kernel/entry-token)-$1"; }
+
+logs() { # the little initramfs that saves boot logs
+	local t; t=$(mktemp -d)
+	mkdir -p "$t"/usr/lib/gravity-arch "$t"/usr/lib/systemd/system/sysinit.target.wants
+	cp /usr/lib/gravity-arch/logs-initrd.sh "$t/usr/lib/gravity-arch/"
+	cp /usr/lib/gravity-arch/logs-initrd.service "$t/usr/lib/systemd/system/gravity-logs-initrd.service"
+	ln -s ../gravity-logs-initrd.service "$t/usr/lib/systemd/system/sysinit.target.wants/"
+	(cd "$t" && find . -mindepth 1 | LC_ALL=C sort | cpio -o -H newc -R 0:0 --quiet) > "$1.new"
+	mv -f "$1.new" "$1"; rm -r "$t"
+}
+
+add() {
+	local kv=$1 dt=$BOOT/dtb-$1; valid "$kv"
+	[[ -s $MODS/$kv/vmlinuz ]] || die "no kernel in $MODS/$kv"
+	depmod "$kv"
+	ready || { echo "gravity-kernel: /boot is not set up here; leaving it alone"; return 0; }
+	logs $BOOT/$LOGS
+	dracut --force --no-hostonly --kver "$kv" "$BOOT/initramfs-$kv.img.new"
+	install -m0755 "$MODS/$kv/vmlinuz" "$BOOT/vmlinuz-$kv.new"
+	rm -rf "$dt.new"; cp -r "$MODS/$kv/dtb" "$dt.new"
+	rm -rf "$dt"; mv "$dt.new" "$dt"
+	mv -f "$BOOT/initramfs-$kv.img.new" "$BOOT/initramfs-$kv.img"
+	mv -f "$BOOT/vmlinuz-$kv.new" "$BOOT/vmlinuz-$kv"
+	cat > "$BOOT/loader/entries/.new" <<-B
+		title Arch Linux ($kv)
+		version $kv
+		linux /vmlinuz-$kv
+		initrd /$LOGS /initramfs-$kv.img
+		options $(cat /etc/kernel/cmdline)
+		grub_users \$grub_users
+		grub_arg --unrestricted
+		grub_class arch
+	B
+	sync -f $BOOT
+	mv -f "$BOOT/loader/entries/.new" "$BOOT/loader/entries/$(entry "$kv").conf"
+	grub-editenv $BOOT/grub2/grubenv set saved_entry="$(entry "$kv")"
+	ln -sfn "dtb-$kv" $BOOT/dtb
+	prune "$kv"; boot; sync -f $BOOT
+	echo "gravity-kernel: $kv is the default"
+}
+
+# Keep the new kernel, the running one, and what pacman owns. Remove the rest.
+prune() {
+	local f kv
+	for f in $BOOT/vmlinuz-*; do
+		kv=${f##*/vmlinuz-}
+		[[ $kv == "$1" || $kv == "$(uname -r)" || $kv == "$(cat /var/lib/gravity-arch/previous 2>/dev/null)" || $kv == *.new ]] && continue
+		rm -rf "$BOOT"/{vmlinuz-"$kv",.vmlinuz-"$kv".hmac,initramfs-"$kv".img,dtb-"$kv",config-"$kv",System.map-"$kv",symvers-"$kv".xz} "$BOOT/loader/entries/$(entry "$kv").conf" "${MODS:?}/$kv"
+	done
+}
+
+# pacman is about to delete the old modules: hold on to a copy (instant on btrfs) and hand it back afterwards.
+keep() {
+	local kv; kv=$(cat $MODS/gravity-current); valid "$kv"
+	mkdir -p /var/lib/gravity-arch; rm -rf /var/lib/gravity-arch/modules
+	cp -a --reflink=auto "$MODS/$kv" /var/lib/gravity-arch/modules
+	echo "$kv" > /var/lib/gravity-arch/previous
+}
+restore() {
+	local kv; [[ -d /var/lib/gravity-arch/modules ]] || return 0
+	kv=$(cat /var/lib/gravity-arch/previous)
+	if [[ ! -s $MODS/$kv/modules.dep ]]; then rm -rf "${MODS:?}/$kv"; mv /var/lib/gravity-arch/modules "$MODS/$kv"; fi
+	rm -rf /var/lib/gravity-arch/modules
+}
+
+# m1n1, U-Boot and the device trees live in one file on the EFI partition. update-m1n1 keeps the old one as boot.bin.old.
+boot() { if on_mac && ready; then update-m1n1; fi; }
+
+case ${1:-} in
+	add) restore; add "${2:?version}" ;;
+	keep) keep ;;
+	boot) boot ;;
+	logs) if ready; then logs "$BOOT/$LOGS"; fi ;;
+	logs-to) logs "${2:?file}" ;;
+	*) die "usage: gravity-kernel add VERSION | boot | logs" ;;
+esac

@@ -1,0 +1,10 @@
+[Unit]
+Description=Create this computer's own pacman keyring
+ConditionPathExists=!/var/lib/gravity-arch/keyring-done
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/pacman-key --init
+ExecStart=/usr/bin/pacman-key --populate archlinuxarm
+ExecStartPost=/usr/bin/touch /var/lib/gravity-arch/keyring-done
+[Install]
+WantedBy=multi-user.target

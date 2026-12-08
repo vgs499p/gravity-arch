@@ -1,6 +1,6 @@
 # This project's own files: kernel installer, crash logs, first-boot questions.
 pkgname=gravity-arch
-pkgver=1
+pkgver=3
 pkgrel=1
 pkgdesc="Arch Linux on Gravity's boot chain"
 url=https://github.com/GravityLinux
@@ -9,7 +9,7 @@ license=(MIT)
 depends=(dracut grub cpio btrfs-progs dosfstools e2fsprogs)
 install=gravity-arch.install
 _files=(gravity-kernel gravity-setup gravity-logs gravity-zram logs-initrd.sh logs-initrd.service
-	gravity-setup.service gravity-logs.service gravity-zram.service 20-gravity.conf 20-apple.conf 90-gravity.preset)
+	gravity-setup.service gravity-logs.service gravity-zram.service gravity-keyring.service 20-gravity.conf 20-apple.conf 90-gravity.preset)
 source=("${_files[@]}")
 sha256sums=(); for _ in "${_files[@]}"; do sha256sums+=(SKIP); done
 package() {
@@ -18,8 +18,10 @@ package() {
 	install -Dm755 -t "$pkgdir/usr/bin" gravity-kernel gravity-logs
 	install -Dm755 -t "$pkgdir/usr/lib/gravity-arch" gravity-setup gravity-zram logs-initrd.sh
 	install -Dm644 -t "$pkgdir/usr/lib/gravity-arch" logs-initrd.service
-	install -Dm644 -t "$pkgdir/usr/lib/systemd/system" gravity-setup.service gravity-logs.service gravity-zram.service
+	install -Dm644 -t "$pkgdir/usr/lib/systemd/system" gravity-setup.service gravity-logs.service gravity-zram.service gravity-keyring.service
 	install -Dm644 -t "$pkgdir/usr/lib/systemd/system-preset" 90-gravity.preset
 	install -Dm644 20-gravity.conf "$pkgdir/usr/lib/dracut/dracut.conf.d/20-gravity.conf"
+	# gravity-kernel builds the initramfs, so dracut's own hooks stay off.
+	install -d "$pkgdir/etc/pacman.d/hooks"; ln -s /dev/null "$pkgdir/etc/pacman.d/hooks/90-dracut-install.hook"; ln -s /dev/null "$pkgdir/etc/pacman.d/hooks/60-dracut-remove.hook"
 	install -Dm644 20-apple.conf "$pkgdir/usr/share/X11/xorg.conf.d/20-apple.conf"
 }

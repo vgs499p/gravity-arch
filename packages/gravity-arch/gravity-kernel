@@ -68,7 +68,7 @@ keep() {
 restore() {
 	local kv; [[ -d /var/lib/gravity-arch/modules ]] || return 0
 	kv=$(cat /var/lib/gravity-arch/previous)
-	if [[ ! -s $MODS/$kv/modules.dep ]]; then rm -rf "${MODS:?}/$kv"; mv /var/lib/gravity-arch/modules "$MODS/$kv"; fi
+	if [[ ! -s $MODS/$kv/vmlinuz ]]; then rm -rf "${MODS:?}/$kv"; mv /var/lib/gravity-arch/modules "$MODS/$kv"; fi
 	rm -rf /var/lib/gravity-arch/modules
 }
 

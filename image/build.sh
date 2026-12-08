@@ -1,7 +1,7 @@
 #!/bin/bash
 # Runs as root in a privileged Debian arm64 container, repository at /work, big scratch space at /b, results in /out.
 #   build.sh packages            repackage Gravity's drivers into a pacman repository (/out/repo)
-#   build.sh image DESKTOP       kde, gnome or xfce
+#   build.sh image DESKTOP       kde or gnome
 set -euo pipefail
 WORK=/work OUT=${OUT:-/out} B=${B:-/b} REPO_URL=${REPO_URL:-}
 A=$B/arch                       # an Arch Linux ARM system to build in
@@ -91,11 +91,10 @@ image() {
 		import sys; f,u=sys.argv[1:]; s=open(f).read(); i=s.index("[core]")
 		open(f,"w").write(s[:i]+f"# Gravity's kernel, boot loader and drivers, repackaged on GitHub.\n[gravity]\nSigLevel = Optional TrustAll\nServer = {u}\n\n"+s[i:])
 	P
-	cp -a "$A/etc/pacman.d/gnupg" "$R/etc/pacman.d/"; rm -f "$R"/etc/pacman.d/gnupg/S.*
-	local dm; case $d in kde) dm=plasmalogin ;; gnome) dm=gdm ;; xfce) dm=lightdm ;; esac
+	local dm; case $d in kde) dm=plasmalogin ;; gnome) dm=gdm ;; esac
 	in_a arch-chroot /t/top/root bash -e <<-C
 		locale-gen >/dev/null
-		systemctl -q enable NetworkManager bluetooth systemd-resolved systemd-timesyncd gravity-setup gravity-logs gravity-zram beatdropd-setup beatdropd-setup-online beatdropd $dm
+		systemctl -q enable NetworkManager bluetooth systemd-resolved systemd-timesyncd gravity-setup gravity-logs gravity-zram gravity-keyring beatdropd-setup beatdropd-setup-online beatdropd $dm
 		systemctl -q set-default graphical.target
 		systemctl -q --global enable pipewire.socket pipewire-pulse.socket wireplumber.service beatdropd-pipewire.service
 		systemctl -q mask systemd-firstboot.service
@@ -111,6 +110,9 @@ image() {
 		python -c 'import gravity_firmware'
 	C
 	mv "$R/var/lib/gravity-arch/arch-logs.img" $B/arch-logs.img
+	# Every computer makes its own keys: these must never be in a public image.
+	rm -rf "$R/etc/pacman.d/gnupg"; rm -f "$R/var/lib/systemd/random-seed"
+	if grep -rlE "BEGIN .*PRIVATE KEY" "$R/etc" "$R/root" || find "$R" -xdev -path "*private-keys-v1.d/*" | grep .; then echo "private keys in the image" >&2; exit 1; fi
 	: > "$R/etc/machine-id"; find "$R/var/cache/pacman/pkg" "$R/boot" "$R/var/log" -mindepth 1 -delete; mkdir -p "$R/boot" "$R/var/log/journal"
 	ln -sfn ../run/systemd/resolve/stub-resolv.conf "$R/etc/resolv.conf"; ln -sfn ../usr/share/zoneinfo/UTC "$R/etc/localtime"
 	rm -rf "$R"/usr/share/{doc,gtk-doc}/*; rm -f "$R"/etc/ssh/ssh_host_*
@@ -164,19 +166,19 @@ image() {
 	python3 - "$OUT/os/arch-$d.json" "$d" "$VERSION" "$ESP_ID" "$Z/root.img" <<-'P'
 		import json, os, sys
 		f, d, v, esp, root = sys.argv[1:]
-		n = {"kde": "KDE Plasma", "gnome": "GNOME", "xfce": "Xfce"}[d]
+		n = {"kde": "KDE Plasma", "gnome": "GNOME"}[d]
 		L = lambda name, size, image, **k: {"name": name, "type": "Linux", "size": f"{size}B", "image": image, **k}
 		json.dump({"name": f"Arch Linux {n} ({v})", "default_os_name": "Arch Linux", "boot_object": "m1n1.bin", "next_object": "m1n1/boot.bin",
 		  "package": f"arch-{d}-{v}.zip", "icon": "arch.icns", "supported_fw": ["26.6.2"], "supported_boards": ["j713"], "extras": [],
 		  "partitions": [{"name": "EFI", "type": "EFI", "size": "524288000B", "format": "fat", "volume_id": esp, "copy_firmware": True, "copy_installer_data": True, "source": "esp"},
 		    L("Boot", 1 << 30, "boot.img"), L("Logs", 256 << 20, "logs.img"), L("Root", os.path.getsize(root), "root.img", expand=True)]}, open(f, "w"), indent=1)
 	P
-	rm -rf "$A/t"; ls -lh "$OUT/os"
+	rm -rf "$A/t"; fstrim / 2>/dev/null || :; ls -lh "$OUT/os"
 }
 debugfs_() { in_a debugfs -R "$1" "${debugfs_img:-/gravity-boot.img}" 2>/dev/null; }
 
 case ${1:-} in
 	packages) packages ;;
 	image) arch_base; cp --sparse=always $WORK/out/gravity/boot.img "$A/gravity-boot.img"; image "$2" ;;
-	*) echo "usage: build.sh packages | image kde|gnome|xfce" >&2; exit 1 ;;
+	*) echo "usage: build.sh packages | image kde|gnome" >&2; exit 1 ;;
 esac

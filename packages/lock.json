@@ -1,43 +1,43 @@
 {
  "linux-gravity": {
-  "serial": 2,
-  "pkgver": "7.3.0.r539",
+  "serial": 3,
+  "pkgver": "7.3.0.r542",
   "rpms": {
    "kernel-16k-core": {
     "ver": "7.3.0",
-    "rel": "539.gravity.fc44",
-    "url": "Packages/k/kernel-16k-core-7.3.0-539.gravity.fc44.aarch64.rpm",
-    "sha256": "2fd41d425fedd69f195c768aa0dbfa8d8d8bd4b540520ded640dd5d7afc9361e"
+    "rel": "542.gravity.fc44",
+    "url": "Packages/k/kernel-16k-core-7.3.0-542.gravity.fc44.aarch64.rpm",
+    "sha256": "c313d4025dfded5c8c0628c2f2f7baf03d6bba6eb225ce12981d6b6637677546"
    },
    "kernel-16k-modules-core": {
     "ver": "7.3.0",
-    "rel": "539.gravity.fc44",
-    "url": "Packages/k/kernel-16k-modules-core-7.3.0-539.gravity.fc44.aarch64.rpm",
-    "sha256": "c94e06bc34c0b56453d65dda71f3b1ae6d2201fa4bc20b4c5526d55df37d4605"
+    "rel": "542.gravity.fc44",
+    "url": "Packages/k/kernel-16k-modules-core-7.3.0-542.gravity.fc44.aarch64.rpm",
+    "sha256": "e4c2b74808447b590e2f03c0f159b1b68f00b40035742ab77f770536206bd1a7"
    },
    "kernel-16k-modules": {
     "ver": "7.3.0",
-    "rel": "539.gravity.fc44",
-    "url": "Packages/k/kernel-16k-modules-7.3.0-539.gravity.fc44.aarch64.rpm",
-    "sha256": "c5130b7151ed7889436f1e5f9505515100d847ef4b7ea2b12ebd0bb540b4a710"
+    "rel": "542.gravity.fc44",
+    "url": "Packages/k/kernel-16k-modules-7.3.0-542.gravity.fc44.aarch64.rpm",
+    "sha256": "fc98d39c6b375d9faee2fe606069878d83eb8d2f37271320a6ce516b4e8d5962"
    },
    "kernel-16k-modules-extra": {
     "ver": "7.3.0",
-    "rel": "539.gravity.fc44",
-    "url": "Packages/k/kernel-16k-modules-extra-7.3.0-539.gravity.fc44.aarch64.rpm",
-    "sha256": "4b0ea32c8efedbf3360537ac696336808ad6294122d3a75e67f67e79e446bef5"
+    "rel": "542.gravity.fc44",
+    "url": "Packages/k/kernel-16k-modules-extra-7.3.0-542.gravity.fc44.aarch64.rpm",
+    "sha256": "c9b672216f6d94e7939c170c74a8c1a9a88d6dd9ec64fd8b7abc5df31369e743"
    }
   }
  },
  "gravity-boot": {
-  "serial": 1,
-  "pkgver": "1.6.1.r117.s1",
+  "serial": 2,
+  "pkgver": "1.6.1.r117.s2",
   "rpms": {
    "gravity-bootloader": {
     "ver": "1.6.1",
     "rel": "117.gravity.fc44",
     "url": "Packages/g/gravity-bootloader-1.6.1-117.gravity.fc44.noarch.rpm",
-    "sha256": "04e740bee4fffdc40bbf69d4075000eb6fc63f1648306910c3b5331215e1b0d0"
+    "sha256": "0991ffc8e421f33516add458b3eafb4ac9bab1536dad6480aa9a9d15e74a2e0a"
    },
    "uboot-images-armv8": {
     "ver": "2026.07",
@@ -48,44 +48,44 @@
   }
  },
  "gravity-platform": {
-  "serial": 2,
-  "pkgver": "20260915.r112.s2",
+  "serial": 3,
+  "pkgver": "20260915.r113.s3",
   "rpms": {
    "gravity-scripts": {
     "ver": "20260915",
-    "rel": "112.gravity.fc44",
-    "url": "Packages/g/gravity-scripts-20260915-112.gravity.fc44.noarch.rpm",
-    "sha256": "9ad24fa3fc1ed23a013078e990768b99f98ee307ed4648c4f85a0730aeb92fc2"
+    "rel": "113.gravity.fc44",
+    "url": "Packages/g/gravity-scripts-20260915-113.gravity.fc44.noarch.rpm",
+    "sha256": "6ce1fb676e58024c362980affd971b0bb9e49b33de0888c6f76824f3a311fc4c"
    },
    "update-m1n1": {
     "ver": "20260915",
-    "rel": "112.gravity.fc44",
-    "url": "Packages/u/update-m1n1-20260915-112.gravity.fc44.noarch.rpm",
-    "sha256": "51c064282137ecbf3d65b8af1259200943063c9b9cafd4065b09890c6dc446fa"
+    "rel": "113.gravity.fc44",
+    "url": "Packages/u/update-m1n1-20260915-113.gravity.fc44.noarch.rpm",
+    "sha256": "4a29f2d01da48249f42aab89e8fec8140e421eed9898e3067b4325679ae8de7a"
    },
    "dracut-gravity": {
     "ver": "20260915",
-    "rel": "112.gravity.fc44",
-    "url": "Packages/d/dracut-gravity-20260915-112.gravity.fc44.noarch.rpm",
-    "sha256": "318e783c9ef82a0f4047d5e93e87537249416d8d91d08922b76a7180c5ace560"
+    "rel": "113.gravity.fc44",
+    "url": "Packages/d/dracut-gravity-20260915-113.gravity.fc44.noarch.rpm",
+    "sha256": "bf53b21779099e7a897cd4ce7be1e7f81e0e4b39f5ab85e4efbe8c443edafebf"
    },
    "gravity-fwupdate": {
     "ver": "20260915",
-    "rel": "112.gravity.fc44",
-    "url": "Packages/g/gravity-fwupdate-20260915-112.gravity.fc44.noarch.rpm",
-    "sha256": "78edeb79d64f31980a42d914c03a9e6a3ad5a744ded5c065273af8b2f36e0ca4"
+    "rel": "113.gravity.fc44",
+    "url": "Packages/g/gravity-fwupdate-20260915-113.gravity.fc44.noarch.rpm",
+    "sha256": "1ee54fcc35ac1df4833df03645c36151fc498e532d88609d0241b686d630e794"
    },
    "python3-gravity_firmware": {
     "ver": "20260915",
-    "rel": "112.gravity.fc44",
-    "url": "Packages/p/python3-gravity_firmware-20260915-112.gravity.fc44.noarch.rpm",
-    "sha256": "cc257a26596ca084f04307e8580e13f119e4997ba8f0f11e6df19f0f140a6b92"
+    "rel": "113.gravity.fc44",
+    "url": "Packages/p/python3-gravity_firmware-20260915-113.gravity.fc44.noarch.rpm",
+    "sha256": "ec31bb74bee93bc9f976d6d575a46f7dd6df91b14afc754c612622958bfecb90"
    },
    "gravity-battery": {
     "ver": "20260915",
-    "rel": "112.gravity.fc44",
-    "url": "Packages/g/gravity-battery-20260915-112.gravity.fc44.noarch.rpm",
-    "sha256": "0336df36402462aaeaf6ccc4a6a5b751d52ee3159a22a9ea2b2a283f86d7bb88"
+    "rel": "113.gravity.fc44",
+    "url": "Packages/g/gravity-battery-20260915-113.gravity.fc44.noarch.rpm",
+    "sha256": "fe57ebbc1be74911ec797753662dbb58d01e22dd168de0870d3c3ee58926976d"
    },
    "gravity-remix-scripts": {
     "ver": "20260915",
@@ -101,9 +101,9 @@
    },
    "beatdropd": {
     "ver": "0.1.0",
-    "rel": "10.gravity.fc44",
-    "url": "Packages/b/beatdropd-0.1.0-10.gravity.fc44.aarch64.rpm",
-    "sha256": "20b1eadfa75cbbad8bde2a85c7047c943f5037942a1a7b0a9f9d9c194e76a436"
+    "rel": "12.gravity.fc44",
+    "url": "Packages/b/beatdropd-0.1.0-12.gravity.fc44.aarch64.rpm",
+    "sha256": "8025e0f64d545528079ca51a167b4aaecc7a36845344ada83a8cb91ad10c288d"
    },
    "avd-fw": {
     "ver": "0.2",

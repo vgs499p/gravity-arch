@@ -30,14 +30,14 @@
   }
  },
  "gravity-boot": {
-  "serial": 2,
-  "pkgver": "1.6.1.r117.s2",
+  "serial": 3,
+  "pkgver": "1.6.1.r118.s3",
   "rpms": {
    "gravity-bootloader": {
     "ver": "1.6.1",
-    "rel": "117.gravity.fc44",
-    "url": "Packages/g/gravity-bootloader-1.6.1-117.gravity.fc44.noarch.rpm",
-    "sha256": "0991ffc8e421f33516add458b3eafb4ac9bab1536dad6480aa9a9d15e74a2e0a"
+    "rel": "118.gravity.fc44",
+    "url": "Packages/g/gravity-bootloader-1.6.1-118.gravity.fc44.noarch.rpm",
+    "sha256": "406f1f0e3ee96b0f3604d5562b3133173cc77205136a787d41a365b0ae068a41"
    },
    "uboot-images-armv8": {
     "ver": "2026.07",

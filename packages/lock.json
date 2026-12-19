@@ -48,44 +48,44 @@
   }
  },
  "gravity-platform": {
-  "serial": 3,
-  "pkgver": "20260915.r113.s3",
+  "serial": 4,
+  "pkgver": "20260915.r114.s4",
   "rpms": {
    "gravity-scripts": {
     "ver": "20260915",
-    "rel": "113.gravity.fc44",
-    "url": "Packages/g/gravity-scripts-20260915-113.gravity.fc44.noarch.rpm",
-    "sha256": "6ce1fb676e58024c362980affd971b0bb9e49b33de0888c6f76824f3a311fc4c"
+    "rel": "114.gravity.fc44",
+    "url": "Packages/g/gravity-scripts-20260915-114.gravity.fc44.noarch.rpm",
+    "sha256": "36062fd4eb20ccea559274fa107a04f3664d6f692c51c25aba05d0db4311be2c"
    },
    "update-m1n1": {
     "ver": "20260915",
-    "rel": "113.gravity.fc44",
-    "url": "Packages/u/update-m1n1-20260915-113.gravity.fc44.noarch.rpm",
-    "sha256": "4a29f2d01da48249f42aab89e8fec8140e421eed9898e3067b4325679ae8de7a"
+    "rel": "114.gravity.fc44",
+    "url": "Packages/u/update-m1n1-20260915-114.gravity.fc44.noarch.rpm",
+    "sha256": "19d47df423d3657db6f449d51593bad5fea92e7062c1c487e1460f9061f6ca48"
    },
    "dracut-gravity": {
     "ver": "20260915",
-    "rel": "113.gravity.fc44",
-    "url": "Packages/d/dracut-gravity-20260915-113.gravity.fc44.noarch.rpm",
-    "sha256": "bf53b21779099e7a897cd4ce7be1e7f81e0e4b39f5ab85e4efbe8c443edafebf"
+    "rel": "114.gravity.fc44",
+    "url": "Packages/d/dracut-gravity-20260915-114.gravity.fc44.noarch.rpm",
+    "sha256": "76923f461fe6559feee885730c18cf3375f3189798c7f3d9dde8814a29e60738"
    },
    "gravity-fwupdate": {
     "ver": "20260915",
-    "rel": "113.gravity.fc44",
-    "url": "Packages/g/gravity-fwupdate-20260915-113.gravity.fc44.noarch.rpm",
-    "sha256": "1ee54fcc35ac1df4833df03645c36151fc498e532d88609d0241b686d630e794"
+    "rel": "114.gravity.fc44",
+    "url": "Packages/g/gravity-fwupdate-20260915-114.gravity.fc44.noarch.rpm",
+    "sha256": "5b1b7fae7c09d571675067457f6bdc95115ac42803257fe5a225e58a049458c7"
    },
    "python3-gravity_firmware": {
     "ver": "20260915",
-    "rel": "113.gravity.fc44",
-    "url": "Packages/p/python3-gravity_firmware-20260915-113.gravity.fc44.noarch.rpm",
-    "sha256": "ec31bb74bee93bc9f976d6d575a46f7dd6df91b14afc754c612622958bfecb90"
+    "rel": "114.gravity.fc44",
+    "url": "Packages/p/python3-gravity_firmware-20260915-114.gravity.fc44.noarch.rpm",
+    "sha256": "08b3a14e06173457ce102e2fd41e90d2a8df5537bf60278753c3aa48888df870"
    },
    "gravity-battery": {
     "ver": "20260915",
-    "rel": "113.gravity.fc44",
-    "url": "Packages/g/gravity-battery-20260915-113.gravity.fc44.noarch.rpm",
-    "sha256": "fe57ebbc1be74911ec797753662dbb58d01e22dd168de0870d3c3ee58926976d"
+    "rel": "114.gravity.fc44",
+    "url": "Packages/g/gravity-battery-20260915-114.gravity.fc44.noarch.rpm",
+    "sha256": "4a78fb13f1e882c4616da109893a3a98ecf131fe5b5265cfc6f5fa2813e7e95c"
    },
    "gravity-remix-scripts": {
     "ver": "20260915",
